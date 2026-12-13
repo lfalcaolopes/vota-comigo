@@ -26,6 +26,7 @@ export function MatcherProposicoes({
   const feed = useFeedState({
     items: initialProposicoes,
     total: initialTotal,
+    collection: "matcher",
   });
 
   return (

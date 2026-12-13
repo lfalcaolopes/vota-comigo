@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { withSentryConfig } from "@sentry/nextjs";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
@@ -12,11 +11,11 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Server rendering reads the archive snapshot from disk, so the files must
+  // ship inside every serverless function, not only on the CDN.
+  outputFileTracingIncludes: {
+    "/**": ["./public/archive-data/**/*"],
+  },
 };
 
-export default withSentryConfig(nextConfig, {
-  org: process.env.SENTRY_ORG,
-  project: process.env.SENTRY_PROJECT,
-  silent: !process.env.CI,
-  widenClientFileUpload: true,
-});
+export default nextConfig;

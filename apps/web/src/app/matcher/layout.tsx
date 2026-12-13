@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import {
-  MatcherHydrationGate,
-  MatcherProvider,
-  MatcherRouteAnalytics,
-} from "@/features/matcher";
+import { MatcherHydrationGate, MatcherProvider } from "@/features/matcher";
 
 export const metadata: Metadata = {
   title: "Fazer comparação",
@@ -18,10 +14,7 @@ export default function MatcherLayout({ children }: { children: ReactNode }) {
     <main className="min-h-screen w-full min-w-0 overflow-x-clip bg-bg text-ink">
       <div className="mx-auto box-border w-full min-w-0 max-w-6xl px-4 pt-8 pb-16 md:pt-12">
         <MatcherProvider>
-          <MatcherHydrationGate>
-            <MatcherRouteAnalytics />
-            {children}
-          </MatcherHydrationGate>
+          <MatcherHydrationGate>{children}</MatcherHydrationGate>
         </MatcherProvider>
       </div>
     </main>

@@ -4,7 +4,7 @@ import type { ProposicaoCard } from "@vota-comigo/shared-types";
 import { useReducer, useRef } from "react";
 
 import { FILTROS_PADRAO, type ProposicaoFeedFiltros } from "./feed-filtros";
-import { feed as fetchFeed } from "./queries";
+import { feed as fetchFeed, type FeedCollection } from "./queries";
 
 import {
   feedDisplay,
@@ -44,6 +44,7 @@ type UseFeedStateInput = {
   total: number;
   query?: string;
   filtros?: ProposicaoFeedFiltros;
+  collection?: FeedCollection;
 };
 
 export function useFeedState({
@@ -51,6 +52,7 @@ export function useFeedState({
   total,
   query = "",
   filtros = FILTROS_PADRAO,
+  collection,
 }: UseFeedStateInput): UseFeedState {
   const [state, dispatch] = useReducer(
     feedReducer,
@@ -71,6 +73,8 @@ export function useFeedState({
         recorte.filtros.ordenacao,
         recorte.filtros.tema ?? undefined,
         recorte.query || undefined,
+        undefined,
+        collection,
       );
       if (requestIdRef.current !== requestId) return;
       dispatch({ type: "feedSuccess", items: page.items, total: page.total });
@@ -125,6 +129,8 @@ export function useFeedState({
         state.filtros.ordenacao,
         state.filtros.tema ?? undefined,
         state.query || undefined,
+        undefined,
+        collection,
       );
       if (requestIdRef.current !== requestId) return;
       dispatch({

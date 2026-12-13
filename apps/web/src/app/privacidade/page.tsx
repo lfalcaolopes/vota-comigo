@@ -15,11 +15,10 @@ const dataGroups = [
     title: "Ao navegar pelo site",
     body: (
       <>
-        Podemos receber a página acessada, data e horário, página de origem,
-        parâmetros de campanha, localização aproximada, idioma e informações
-        sobre navegador, sistema operacional e tipo de dispositivo. Usamos esses
-        dados para medir audiência, entender como o projeto é encontrado e
-        melhorar o serviço.
+        A hospedagem do site recebe dados técnicos de cada acesso, como endereço
+        de IP, página acessada, data e horário e informações sobre o navegador,
+        para entregar e proteger a conexão. Nesta versão de demonstração, o site
+        não mede audiência nem monitora erros.
       </>
     ),
   },
@@ -27,34 +26,10 @@ const dataGroups = [
     title: "Ao fazer uma comparação",
     body: (
       <>
-        Processamos o estado informado, as proposições escolhidas, suas posições
-        sobre elas e os filtros aplicados. Opiniões políticas podem ser dados
-        sensíveis. Por isso, essas respostas são usadas somente para calcular o
-        resultado solicitado, não são associadas a uma conta e não são guardadas
-        pelo servidor como histórico da pessoa.
-      </>
-    ),
-  },
-  {
-    title: "Para medir o uso da comparação",
-    body: (
-      <>
-        Registramos quando uma comparação é iniciada ou concluída, quantas
-        proposições foram selecionadas e quantas foram respondidas, além da
-        origem do primeiro acesso quando ela estiver disponível. Esses registros
-        não contêm as proposições escolhidas, as respostas, o estado informado,
-        endereço de IP ou um identificador de usuário.
-      </>
-    ),
-  },
-  {
-    title: "Quando ocorre uma falha",
-    body: (
-      <>
-        Serviços de infraestrutura e monitoramento podem receber a rota
-        acessada, horários, dados do dispositivo, detalhes técnicos do erro e
-        informações necessárias para entregar e proteger a conexão. O
-        monitoramento não grava a tela nem reproduz a sessão do visitante.
+        Nesta versão de demonstração, o resultado é calculado inteiramente no
+        seu navegador. O estado informado, as proposições escolhidas, suas
+        posições sobre elas e os filtros aplicados não são enviados a nenhum
+        servidor.
       </>
     ),
   },
@@ -93,28 +68,8 @@ const dataGroups = [
 const providerLinks = [
   {
     name: "Vercel",
-    purpose: "hospedagem do site e medição agregada de páginas e eventos",
-    href: "https://vercel.com/docs/analytics/privacy-policy",
-  },
-  {
-    name: "Google Cloud",
-    purpose: "execução da API e registros técnicos de infraestrutura",
-    href: "https://cloud.google.com/terms/cloud-privacy-notice",
-  },
-  {
-    name: "Neon",
-    purpose: "hospedagem do banco de dados operacional",
-    href: "https://neon.com/privacy-policy",
-  },
-  {
-    name: "Sentry",
-    purpose: "diagnóstico de erros e desempenho, sem gravação de sessão",
-    href: "https://sentry.io/privacy/",
-  },
-  {
-    name: "Umami Cloud",
-    purpose: "medição agregada de audiência sem cookies",
-    href: "https://umami.is/privacy",
+    purpose: "hospedagem do site e registros técnicos de acesso",
+    href: "https://vercel.com/legal/privacy-policy",
   },
 ] as const;
 
@@ -166,17 +121,15 @@ export default function PrivacidadePage() {
             <div className="grid max-w-[72ch] gap-3 leading-normal text-muted">
               <h3 className="text-lg font-[680] text-ink">Bases legais</h3>
               <p>
-                A medição de uso, a segurança e o diagnóstico de falhas se
-                apoiam no legítimo interesse de manter e melhorar o serviço, com
-                coleta reduzida e sem publicidade comportamental. Mensagens e
-                pedidos são tratados para responder à solicitação, cumprir
-                obrigações legais e exercer direitos.
+                A entrega e a segurança do site se apoiam no legítimo interesse
+                de mantê-lo no ar, com coleta reduzida e sem publicidade
+                comportamental. Mensagens e pedidos são tratados para responder
+                à solicitação, cumprir obrigações legais e exercer direitos.
               </p>
               <p>
-                As posições políticas informadas na comparação são tratadas com
-                seu consentimento específico, manifestado ao selecionar “Ver
-                resultado” depois do aviso apresentado na revisão. Elas são
-                usadas somente para gerar o resultado solicitado.
+                As posições políticas informadas na comparação não saem do seu
+                navegador e são usadas somente para gerar o resultado
+                solicitado.
               </p>
             </div>
           </section>
@@ -198,13 +151,6 @@ export default function PrivacidadePage() {
                 respostas, fica no armazenamento da aba e é apagado quando você
                 começa novamente ou encerra a sessão do navegador.
               </p>
-              <p>
-                A origem do primeiro acesso, como página de referência e
-                parâmetros de campanha, pode ficar no armazenamento local até
-                você apagar os dados do site. Ela não inclui suas respostas. As
-                ferramentas de audiência não colocam cookies, e o Umami respeita
-                a preferência “Não rastrear” do navegador.
-              </p>
             </div>
             <BrowserDataControls />
           </section>
@@ -225,8 +171,8 @@ export default function PrivacidadePage() {
                 Não vendemos dados, não os fornecemos a corretores de dados e
                 não compartilhamos informações de visitantes com partidos,
                 campanhas ou candidatos. Dados podem ser apresentados a uma
-                autoridade por obrigação legal ou ordem válida. Os fornecedores
-                abaixo tratam dados conforme a função contratada.
+                autoridade por obrigação legal ou ordem válida. O fornecedor
+                abaixo trata dados conforme a função contratada.
               </p>
             </div>
             <ul className="divide-y divide-border border-y border-border">
@@ -250,8 +196,8 @@ export default function PrivacidadePage() {
             </ul>
             <div className="grid max-w-[72ch] gap-4 leading-normal text-muted">
               <p>
-                Alguns desses fornecedores podem processar dados fora do Brasil
-                e publicam seus compromissos de segurança e proteção para essas
+                Esse fornecedor pode processar dados fora do Brasil e publica
+                seus compromissos de segurança e proteção para essas
                 transferências.
               </p>
               <SourceLink
@@ -267,16 +213,8 @@ export default function PrivacidadePage() {
             </h3>
             <ul className="grid max-w-[72ch] gap-3 pl-5 leading-normal text-muted [list-style:disc]">
               <li>
-                O rascunho dura durante a sessão do navegador. A origem do
-                primeiro acesso permanece no armazenamento local até você
-                apagá-la.
-              </li>
-              <li>
-                Os registros próprios de início e conclusão da comparação são
-                mantidos como série histórica enquanto forem necessários para
-                avaliar o projeto. Métricas de audiência, relatórios de erro e
-                registros técnicos seguem as janelas dos respectivos
-                fornecedores.
+                O rascunho dura durante a sessão do navegador. Registros
+                técnicos de acesso seguem a janela da hospedagem.
               </li>
               <li>
                 Mensagens são mantidas pelo tempo necessário para resolver o
@@ -308,7 +246,7 @@ export default function PrivacidadePage() {
               </p>
               <p>
                 Como o site não usa conta nem identificador persistente de
-                usuário, pode não ser possível relacionar uma métrica anônima a
+                usuário, pode não ser possível relacionar um registro técnico a
                 uma pessoa. Se isso ocorrer, explicaremos a limitação em vez de
                 pedir mais dados do que o necessário.
               </p>

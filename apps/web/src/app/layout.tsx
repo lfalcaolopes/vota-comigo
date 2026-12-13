@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 
-import { FirstTouchCapture, UmamiScript } from "@/shared/analytics";
-import { AppFooter, AppHeader } from "@/shared/navigation";
+import { AppFooter, AppHeader, ArchiveBanner } from "@/shared/navigation";
 import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/shared/lib/site";
 
 import "./globals.css";
@@ -59,12 +57,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <ArchiveBanner />
         <AppHeader />
         {children}
         <AppFooter />
-        <FirstTouchCapture />
-        <UmamiScript />
-        <Analytics />
       </body>
     </html>
   );

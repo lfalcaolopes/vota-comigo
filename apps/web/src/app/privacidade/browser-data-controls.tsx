@@ -3,7 +3,6 @@
 import { useState } from "react";
 
 import { MATCHER_RASCUNHO_STORAGE_KEY } from "@/features/matcher/lib/matcher-rascunho-storage";
-import { FIRST_TOUCH_STORAGE_KEY } from "@/shared/analytics/first-touch";
 import { Button } from "@/shared/ui";
 
 type ClearStatus = "idle" | "cleared" | "unavailable";
@@ -13,7 +12,6 @@ export function BrowserDataControls() {
 
   function handleClear() {
     try {
-      window.localStorage.removeItem(FIRST_TOUCH_STORAGE_KEY);
       window.sessionStorage.removeItem(MATCHER_RASCUNHO_STORAGE_KEY);
       setStatus("cleared");
     } catch {
@@ -26,10 +24,8 @@ export function BrowserDataControls() {
       <div className="grid gap-1">
         <p className="font-[680] text-ink">Controle neste dispositivo</p>
         <p className="text-sm leading-normal text-muted">
-          A ação remove o rascunho da comparação e o registro local da origem do
-          primeiro acesso. Ela não afeta dados públicos nem registros técnicos
-          já agregados. A origem poderá ser registrada novamente em uma visita
-          futura.
+          A ação remove o rascunho da comparação. Ela não afeta dados públicos
+          nem registros técnicos da hospedagem.
         </p>
       </div>
       <Button onClick={handleClear}>Apagar dados deste navegador</Button>

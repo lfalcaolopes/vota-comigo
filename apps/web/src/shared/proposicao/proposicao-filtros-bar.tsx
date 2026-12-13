@@ -1,9 +1,6 @@
 "use client";
 
-import type {
-  FeedOrdenacao,
-  TemaDisponivel,
-} from "@vota-comigo/shared-types";
+import type { FeedOrdenacao, TemaDisponivel } from "@vota-comigo/shared-types";
 
 import { Button } from "@/shared/ui";
 
