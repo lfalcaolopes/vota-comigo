@@ -2,13 +2,20 @@
 
 Como colocar o Quem Vota Comigo de volta no ar como ele funcionava até o arquivamento, em dezembro de 2026. A versão completa está na tag `v1-final` (commit `04723d1`). A versão publicada depois disso é uma demonstração estática, sem API nem banco.
 
+## Situação desde o arquivamento
+
+- A produção na Vercel segue a branch `arquivo`, configurada como Production Branch do projeto `vota-comigo-web`. Ela serve o site a partir do snapshot estático em `apps/web/public/archive-data`, sem API nem banco.
+- O `master` guarda a versão completa e este runbook. O CI dele só valida lint, build e testes; os deploys da API e do web são manuais (ver [Deploy](#deploy)).
+- O projeto do Neon e o projeto `vota-comigo-prod` do Google Cloud foram excluídos em dezembro de 2026, junto com os segredos. O dump de 05/12/2026 é o estado final do banco: o site não teve uso entre o dump e a exclusão.
+- As variáveis do GitHub ligadas ao Google Cloud foram apagadas. Continuam `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` e o segredo `VERCEL_TOKEN`.
+
 O projeto não depende dos serviços usados em 2026. A API é um container Docker, o banco é um PostgreSQL 16 com pgvector e o web é um app Next.js. Qualquer provedor que ofereça essas três coisas serve.
 
 ## O que a versão completa usava em 2026
 
 | Peça | Serviço | Observação |
 | --- | --- | --- |
-| Web (Next.js, `apps/web`) | Vercel, região `gru1` | O deploy automático do `master` está desligado em `apps/web/vercel.json` |
+| Web (Next.js, `apps/web`) | Vercel, região `gru1` | O deploy automático do `master` está desligado em `apps/web/vercel.json`; o de produção era feito pelo CI |
 | API (NestJS, `apps/api`) | Google Cloud Run | Imagem gerada pelo `Dockerfile` da raiz, porta 8080 |
 | Banco | Neon, PostgreSQL 16 com pgvector | Restaurado a partir do dump, ver abaixo |
 | Erros | Sentry | Opcional: sem DSN, o Sentry não inicializa |
@@ -38,7 +45,7 @@ Web:
 
 ### Caminho rápido: restaurar o dump
 
-O dump completo do Neon, feito em 05/12/2026, está em `vota-comigo-neon-2026-12-05.dump` (formato custom do `pg_dump`, 18 MB, guardado fora do repositório). Ele contém as 31 tabelas dos schemas `public` e `drizzle`, incluindo `apuracao_snapshot`, `matcher_start` e `matcher_completion`, e o histórico de migrations do Drizzle.
+O dump completo do Neon, feito em 05/12/2026, está em `vota-comigo-neon-2026-12-05.dump` (formato custom do `pg_dump`, 18 MB, guardado fora do repositório). É o estado final do banco antes da exclusão do Neon. Ele contém as 31 tabelas dos schemas `public` e `drizzle`, incluindo `apuracao_snapshot`, `matcher_start` e `matcher_completion`, e o histórico de migrations do Drizzle.
 
 ```sh
 psql "$DATABASE_URL" -c "create extension if not exists vector"
@@ -98,11 +105,23 @@ Os CSVs não foram guardados. O download é refeito a partir de `dadosabertos.ca
 
 ## Deploy
 
-1. Fazer checkout da tag: `git checkout v1-final`.
+1. Fazer checkout da tag: `git checkout v1-final`, ou usar o `master`, que tem o mesmo código mais este runbook.
 2. Criar um PostgreSQL 16 com a extensão `vector` e restaurar o banco como descrito acima.
 3. Gerar a imagem da API a partir da raiz do repositório (`docker build -t vota-comigo-api .`) e publicá-la num serviço de containers, com as variáveis de ambiente da API.
-4. Publicar `apps/web` num host de Next.js, com as variáveis do web apontando para a URL da API, e fazer o deploy de produção. Na Vercel, o deploy automático do `master` está desligado em `apps/web/vercel.json`.
+4. Publicar `apps/web` num host de Next.js, com as variáveis do web apontando para a URL da API, e fazer o deploy de produção.
 5. Atualizar `WEB_ORIGIN` na API com o domínio final e conferir o DNS de `quemvotacomigo.com.br`.
+
+### Pelo CI, com Google Cloud Run e Vercel
+
+O workflow `CI/CD` do `master` faz os dois deploys quando disparado à mão (Actions → CI/CD → Run workflow), com as opções `deploy_api` e `deploy_web`.
+
+1. Criar um projeto no Google Cloud com Cloud Run, os segredos `app-db-url` e `openrouter-api-key` no Secret Manager, uma conta de serviço para o deploy e outra para o runtime, e um Workload Identity Pool ligado ao repositório no GitHub.
+2. Recriar as variáveis do repositório no GitHub: `GCP_PROJECT`, `GCP_REGION`, `DEPLOY_SA`, `RUNTIME_SA`, `WIF_PROVIDER` e `WEB_ORIGIN` (as origens do site separadas por vírgula).
+3. Rodar o workflow com `deploy_api` e anotar a URL do serviço no Cloud Run.
+4. Na Vercel, apontar `NEXT_PUBLIC_API_BASE_URL` para essa URL e trocar a Production Branch de `arquivo` para `master`.
+5. Rodar o workflow com `deploy_web`. Ele usa `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` e `VERCEL_TOKEN`; se o token tiver expirado, gere outro na Vercel.
+
+Para voltar ao arquivo depois, basta trocar a Production Branch de volta para `arquivo` e promover o último deploy dela.
 
 ## Validar localmente antes do deploy
 
