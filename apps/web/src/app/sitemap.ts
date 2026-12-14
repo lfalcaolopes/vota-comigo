@@ -18,6 +18,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     {
+      url: `${siteUrl}/versao-original`,
+      changeFrequency: "yearly",
+      priority: 0.9,
+    },
+    {
       url: `${siteUrl}/deputados`,
       lastModified,
       changeFrequency: "daily",

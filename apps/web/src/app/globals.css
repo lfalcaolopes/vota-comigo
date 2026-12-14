@@ -144,3 +144,30 @@
     clip-path: none !important;
   }
 }
+
+/* Nova home do arquivo: o gráfico se revela da esquerda para a direita, como a
+   apuração avançando, e os rótulos entram depois. Sem animação, tudo já está
+   visível. */
+@keyframes landing-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.vc-landing-wipe {
+  animation: reveal-bar 1600ms var(--ease-standard) 200ms both;
+}
+
+.vc-landing-fade {
+  animation: landing-fade 500ms var(--ease-standard) 1300ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vc-landing-wipe,
+  .vc-landing-fade {
+    animation: none;
+  }
+}
