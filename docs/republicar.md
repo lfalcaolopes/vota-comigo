@@ -6,7 +6,8 @@ Como colocar o Quem Vota Comigo de volta no ar como ele funcionava até o arquiv
 
 - A produção na Vercel segue a branch `arquivo`, configurada como Production Branch do projeto `vota-comigo-web`. Ela serve o site a partir do snapshot estático em `apps/web/public/archive-data`, sem API nem banco.
 - O `master` guarda a versão completa e este runbook. O CI dele só valida lint, build e testes; os deploys da API e do web são manuais (ver [Deploy](#deploy)).
-- O projeto do Neon e o projeto `vota-comigo-prod` do Google Cloud foram excluídos em dezembro de 2026, junto com os segredos. O dump de 05/12/2026 é o estado final do banco: o site não teve uso entre o dump e a exclusão.
+- O projeto `vota-comigo-prod` do Google Cloud foi desligado em dezembro de 2026, junto com o Cloud Run e os segredos.
+- O projeto do Neon ainda existe, sem nada que o use, e pode ser excluído a qualquer momento. O dump de 05/12/2026 é o estado final do banco: o site não teve uso depois dele.
 - As variáveis do GitHub ligadas ao Google Cloud foram apagadas. Continuam `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` e o segredo `VERCEL_TOKEN`.
 
 O projeto não depende dos serviços usados em 2026. A API é um container Docker, o banco é um PostgreSQL 16 com pgvector e o web é um app Next.js. Qualquer provedor que ofereça essas três coisas serve.
